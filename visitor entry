@@ -1,0 +1,25 @@
+if (age < 5) {
+    price = 0;
+    category = "Child (Free)";
+} else if (age < 60) {
+    price = 50;
+    category = "Adult";
+} else {
+    price = 40;
+    category = "Senior Citizen";
+}
+if (price > 0) {
+    qrImage.setVisibility(View.VISIBLE);
+} else {
+    qrImage.setVisibility(View.GONE);
+}
+Uri uri = Uri.parse("upi://pay")
+        .buildUpon()
+        .appendQueryParameter("pa", "yourupi@okaxis")
+        .appendQueryParameter("pn", "Visitor Entry")
+        .appendQueryParameter("am", String.valueOf(price))
+        .appendQueryParameter("cu", "INR")
+        .build();
+
+Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+startActivity(intent);
